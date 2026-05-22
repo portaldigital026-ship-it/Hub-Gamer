@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Gamer — Centro de Convivência</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=9191">
+</head>
+<body>
+
+    <div class="dashboard-flex-screen">
+        
+        <!-- ================= BLOCO SUPERIOR ================= -->
+        <header class="top-sections">
+            <div class="card">
+                <div class="section-title">🏆 BADGES DESBLOQUEADAS</div>
+                <div class="badges-row">
+                    {% for badge in badges %}
+                    <div class="badge-item {{ badge.raridade | lower }}">💻<h4>{{ badge.titulo }}</h4><small>{{ badge.raridade }}</small><span class="badge-date">Ativo</span></div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🎯 PRÓXIMAS BADGES</div>
+                <div class="next-badge-item">
+                    <div class="next-badge-info"><span>Concluir 5 aulas</span> <span>3/5 (60%)</span></div>
+                    <div class="progress-bar-min"><div class="progress-fill green" style="width: 60%;"></div></div>
+                </div>
+                <div class="next-badge-item">
+                    <div class="next-badge-info"><span>Finalizar Informática Básica</span> <span>40/100 (40%)</span></div>
+                    <div class="progress-bar-min"><div class="progress-fill blue" style="width: 40%;"></div></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= LINHA 1 ================= -->
+        <div class="grid-row-5col">
+            <!-- PERFIL INTERATIVO CORRIGIDO COM ID -->
+            <div class="card profile-card">
+                <div class="avatar-wrapper" id="btnAbrirAvatar" style="cursor: pointer;" title="Mudar Avatar">
+                    <img src="{{ aluno.avatar }}" alt="Avatar" class="avatar-img">
+                    <div class="lvl-badge">{{ aluno.nivel }}</div>
+                    <div class="avatar-hover-overlay">🔄</div>
+                </div>
+                <h2>{{ aluno.nome }}</h2>
+                <p class="title-sub">Mestre Gamer</p>
+                <div class="xp-container-dash">
+                    <div class="xp-labels"><span>XP Atual: {{ aluno.xp }}</span> <span>2.500</span></div>
+                    <div class="progress-bar-min"><div class="progress-fill purple" style="width: 79%;"></div></div>
+                </div>
+                <div class="stats-double">
+                    <div class="stat-box-mini">🔥 <strong>{{ aluno.sequencia }}</strong><small>Dias</small></div>
+                    <div class="stat-box-mini">🏆 <strong>#{{ aluno.ranking }}</strong><small>Ranking</small></div>
+                </div>
+            </div>
+
+            <!-- MISSÕES -->
+            <div class="card">
+                <div class="section-title">🎯 MISSÕES</div>
+                {% for missao in missoes %}
+                <div class="row-item-list">
+                    <div>
+                        <h4>{{ missao.titulo }}</h4>
+                        <small class="text-orange">+{{ missao.xp }} XP</small>
+                    </div>
+                    {% if missao.status == 'Pendente' %}
+                    <form action="/concluir_missao/{{ missao.id }}" method="POST">
+                        <button type="submit" class="status-lbl pendente" style="cursor:pointer; border:none;">Resgatar</button>
+                    </form>
+                    {% else %}
+                    <span class="status-lbl concluida">{{ missao.status }}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- NOTIFICAÇÕES -->
+            <div class="card">
+                <div class="section-title">🔔 NOTIFICAÇÕES</div>
+                <div class="notification-item">⭐ Você ganhou 50 XP!</div>
+                <div class="notification-item">🏆 Você subiu para o nível 6.</div>
+            </div>
+
+            <!-- ECONOMIA -->
+            <div class="card">
+                <div class="section-title">🪙 ECONOMIA</div>
+                <div class="economy-box">
+                    <small>Moedas</small>
+                    <h1>{{ aluno.moedas }}</h1>
+                    <div class="bought-items"><small>Saldo do Banco de Dados</small></div>
+                </div>
+            </div>
+
+            <!-- INVENTÁRIO -->
+            <div class="card">
+                <div class="section-title">📦 INVENTÁRIO</div>
+                {% for item in inventario %}
+                <div class="inventory-item">📦 {{ item.item_nome }}</div>
+                {% else %}
+                <div class="inventory-item">Nenhum item comprado</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= LINHA 2 ================= -->
+        <div class="grid-row-5col">
+            <div class="card">
+                <div class="section-title">📊 DESEMPENHO</div>
+                <ul class="clean-ul">
+                    <li>📁 <strong>12</strong> Aulas concluídas</li>
+                    <li>📈 <strong>96%</strong> Presença</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="section-title">👑 RANKING DA TURMA</div>
+                <table class="dash-table">
+                    <tbody>
+                        <tr class="active-row"><td>1</td><td>🥇 {{ aluno.nome }}</td><td>{{ aluno.xp }} XP</td></tr>
+                        <tr><td>2</td><td>Maria Eduarda</td><td>1.850 XP</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="section-title">👥 AMIGOS</div>
+                <div class="friend-row"><span>Lucas Silva</span> <span class="status-dot online"></span></div>
+                <div class="friend-row"><span>Maria Eduarda</span> <span class="status-dot online"></span></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🛒 LOJA</div>
+                <div class="shop-row">
+                    <span>Tema Neon (100m)</span>
+                    <form action="/comprar/🎨 Tema Neon/100" method="POST"><button type="submit" class="text-gold" style="background:none; border:none; cursor:pointer;">[Comprar]</button></form>
+                </div>
+                <div class="shop-row">
+                    <span>Avatar Gold (150m)</span>
+                    <form action="/comprar/🖼️ Avatar Gamer/150" method="POST"><button type="submit" class="text-gold" style="background:none; border:none; cursor:pointer;">[Comprar]</button></form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">📅 EVENTOS</div>
+                <div class="event-row"><span>Camp. Warzone</span><small>20/06</small></div>
+            </div>
+        </div>
+
+        <!-- ================= LINHA 3 ================= -->
+        <div class="grid-row-5col">
+            <div class="card">
+                <div class="section-title">📅 FREQUÊNCIA</div>
+                <p class="text-green">24 Presenças</p>
+                <p class="text-orange">2 Faltas</p>
+            </div>
+
+            <div class="card">
+                <div class="section-title">📝 HISTÓRICO</div>
+                <ul class="clean-ul small-text"><li>• Concluiu Info Básica</li></ul>
+            </div>
+
+            <div class="card">
+                <div class="section-title">📜 CERTIFICADOS</div>
+                <div class="cert-item">✔ Informática Básica</div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🎮 ESTATÍSTICAS GAMER</div>
+                <div class="stats-gamer-flex"><span>Partidas: 30</span> <span class="text-orange">Derrotas: 15</span></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🛡️ COMPORTAMENTO</div>
+                <div class="comp-bar"><span>Respeito (95%)</span><div class="progress-bar-min"><div class="progress-fill green" style="width: 95%;"></div></div></div>
+            </div>
+        </div>
+
+        <!-- ================= LINHA 4 ================= -->
+        <div class="grid-row-6col">
+            <div class="card">
+                <div class="section-title">🔒 CONQUISTAS SECRETAS</div>
+                <div class="secret-box">❓ <small>Madrugada Estudando (Bloqueada)</small></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">🎯 METAS</div>
+                <div class="comp-bar"><div class="progress-bar-min"><div class="progress-fill purple" style="width: 79%;"></div></div></div>
+            </div>
+
+            <div class="card text-center">
+                <div class="section-title">🎁 RECOMPENSA DIÁRIA</div>
+                <form action="/recompensa" method="POST">
+                    <button type="submit" class="reward-circle" style="background:none; cursor:pointer; width:35px; height:35px;">7</button>
+                    <small style="display:block; margin-top:2px;">Coletar 100m</small>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="section-title">📚 TURMAS</div>
+                <div class="class-row">💻 Informática</div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">📊 DASHBOARD ADMIN</div>
+                <small style="font-size: 8px; color:#787f9d;">Alunos: 120 | Presença: 91%</small>
+            </div>
+
+            <div class="card">
+                <div class="section-title">👤 USUÁRIOS / LOGIN</div>
+                <div class="user-login-row"><span>joaopedro</span> <span class="status-dot online"></span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PAINEL SELETOR DE AVATAR -->
